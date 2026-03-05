@@ -1,0 +1,16 @@
+{% extends 'service.html' %}
+
+{% block title %}
+    supprimer
+{% endblock  %}
+
+{% block content %}
+<h1> <strong> Suppression d'un service </strong></h1>
+<form  method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <p> <strong> voulez vous supprimer ce service ? </strong> </p>
+    <button type="submit">Confirmer la suppression</button>
+    <button><a href="{% url 'GestionService:service_list' %}">Annuler</a></button>
+</form>
+{% endblock %}

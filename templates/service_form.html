@@ -1,0 +1,19 @@
+{% extends 'service.html' %}
+
+{% block title%}
+creation service
+{% endblock %}
+
+
+{% block content %}
+{% if services %} <strong>Veuillez modifier un service</strong>
+{% else %}  <strong>Veuillez ajouter un service</strong>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Action </button>
+    <button><a href="{% url 'GestionService:service_list' %}">Annuler</a></button>
+</form>
+{% endblock %}

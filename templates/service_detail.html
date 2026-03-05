@@ -1,0 +1,16 @@
+{% extends 'service.html' %}
+
+{% block title%}
+ detail service
+{% endblock %}
+
+{% block content %}
+<h1> <strong> Detail d'un service </strong> </h1>
+<ul>
+    <li> Nom: {{services.nom}}</li>
+    <li> Description: {{services.description}}</li>
+    <li> Prix: {{services.prix}}$</li>
+</ul>
+<button><a href="{% url 'GestionService:update' services.pk  %}">modifier</a></button>
+<button><a href="{% url 'GestionService:delete' services.pk  %}">supprimer</a></button>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'service.html' %}
+
+{% block title%}
+liste de service
+{% endblock %}
+
+{% block content %}
+<h1>Nos services</h1>
+<p> <strong> cliquez dessus pour voir tous les details possibles </strong></p>
+<ul>
+    {% for service in services %}
+    <li>
+        <a href="{% url 'GestionService:service_detail' service.pk %}"> {{ service.nom }} </a>
+    </li>
+    {% empty %}
+        <li>Aucun service disponible</li>
+    {% endfor %}
+</ul>
+<button><a href="{% url 'GestionService:service_form'%}">Ajouter un service</a></button>
+
+{% endblock %}
